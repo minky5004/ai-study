@@ -84,7 +84,7 @@ CH[5] = [
       const id = E.encode(word)[0];
       button(E.piece(id), () => {
         const v = E.embed(id), max = Math.max(...v.map(Math.abs));
-        const color = (x) => (x > 0 ? `rgba(0,117,222,${x / max})` : `rgba(221,91,0,${-x / max})`);
+        const color = (x) => (x > 0 ? `rgba(55,114,207,${x / max})` : `rgba(244,114,48,${-x / max})`);
         stage.innerHTML = `<div class="flow">${chip(E.piece(id), id + "번", "orange")}<span class="arrow">→ 숫자 256개</span></div>
           <div class="strip">${Array.from(v, (x) => `<i style="background:${color(x)}" title="${x.toFixed(3)}"></i>`).join("")}</div>
           <div class="mono">[ ${Array.from(v.slice(0, 6), (x) => x.toFixed(3)).join(", ")}, … ]</div>`;
@@ -124,7 +124,7 @@ CH[5] = [
       const max = Math.max(...w);
       $("#toks").innerHTML = r.ids.map((id, j) => {
         const seen = j <= sel, a = seen ? w[j] / max : 0;
-        return `<button class="chip ${seen ? "" : "dim"}" data-j="${j}" style="background:rgba(0,117,222,${a * 0.85});${a > 0.55 ? "color:#fff;" : ""}${j === sel ? "outline:3px solid #dd5b00;" : ""}">${esc(E.piece(id))}<small style="${a > 0.55 ? "color:#fff" : ""}">${seen ? Math.round(w[j] * 100) + "%" : "못 봄"}</small></button>`;
+        return `<button class="chip ${seen ? "" : "dim"}" data-j="${j}" style="background:rgba(55,114,207,${a * 0.85});${a > 0.55 ? "color:#fff;" : ""}${j === sel ? "outline:3px solid #f47230;" : ""}">${esc(E.piece(id))}<small style="${a > 0.55 ? "color:#fff" : ""}">${seen ? Math.round(w[j] * 100) + "%" : "못 봄"}</small></button>`;
       }).join("");
       $("#toks").querySelectorAll("button").forEach((b) => (b.onclick = () => { sel = +b.dataset.j; draw(); }));
       say(`주황 테두리 '${E.piece(r.ids[sel])}' 가 자기와 앞의 조각들을 얼마나 참고했는지입니다. 모두 더하면 100% 입니다.\n다른 조각을 누르거나, 층과 갈래를 바꿔 보세요.`);
@@ -483,7 +483,7 @@ CH[7] = [
       const curve = Array.from({ length: 121 }, (_, i) => -3 + i / 10).map((v) => `${X(v)},${Y(loss(v))}`).join(" ");
       const inside = Math.max(-3, Math.min(9, w));
       const tan = [inside - 1.2, inside + 1.2].map((v) => `${X(v)},${Y(loss(inside) + slope(inside) * (v - inside))}`).join(" ");
-      stage.innerHTML = `<div class="chart"><svg viewBox="0 0 600 240" width="100%" role="img" aria-label="손실 곡선 위의 점"><polyline fill="none" stroke="#0075de" stroke-width="3" points="${curve}"/><polyline fill="none" stroke="#5d5b54" stroke-dasharray="5" stroke-width="2" points="${tan}"/><circle cx="${X(inside)}" cy="${Y(loss(inside))}" r="9" fill="#dd5b00"/><text x="250" y="235">다이얼의 값 →</text><text x="4" y="16">손실 ↑</text></svg></div><div class="mono">다이얼 ${w.toFixed(2)} · 손실 ${loss(w).toFixed(2)} · 기울기 ${slope(w).toFixed(2)} · ${n}걸음</div>`;
+      stage.innerHTML = `<div class="chart"><svg viewBox="0 0 600 240" width="100%" role="img" aria-label="손실 곡선 위의 점"><polyline fill="none" stroke="#3772cf" stroke-width="3" points="${curve}"/><polyline fill="none" stroke="#5a5a5c" stroke-dasharray="5" stroke-width="2" points="${tan}"/><circle cx="${X(inside)}" cy="${Y(loss(inside))}" r="9" fill="#f47230"/><text x="250" y="235">다이얼의 값 →</text><text x="4" y="16">손실 ↑</text></svg></div><div class="mono">다이얼 ${w.toFixed(2)} · 손실 ${loss(w).toFixed(2)} · 기울기 ${slope(w).toFixed(2)} · ${n}걸음</div>`;
     };
     const move = (rate, text) => () => {
       const before = loss(w);
@@ -553,8 +553,8 @@ CH[7] = [
   show() {
     const h = D.logs.tying, last = h[h.length - 1].step;
     const series = [
-      { name: "학습용 (공부한 글)", color: "#0075de", points: h.map((d) => [d.step, d.train]) },
-      { name: "검증용 (처음 보는 글)", color: "#dd5b00", points: h.map((d) => [d.step, d.val]) },
+      { name: "학습용 (공부한 글)", color: "#3772cf", points: h.map((d) => [d.step, d.train]) },
+      { name: "검증용 (처음 보는 글)", color: "#f47230", points: h.map((d) => [d.step, d.val]) },
     ];
     stage.innerHTML = `<div id="g">${chart(series, 0)}</div>`;
     const best = h.reduce((a, d, k) => (d.val < h[a].val ? k : a), 0);

@@ -69,8 +69,8 @@ CH[9] = [
   show() {
     const h = D.logs.swiglu;
     const series = [
-      { name: "학습용 (공부한 글)", color: "#0075de", points: h.slice(1).map((d) => [d.step, d.train]) },
-      { name: "검증용 (처음 보는 글)", color: "#dd5b00", points: h.slice(1).map((d) => [d.step, d.val]) },
+      { name: "학습용 (공부한 글)", color: "#3772cf", points: h.slice(1).map((d) => [d.step, d.train]) },
+      { name: "검증용 (처음 보는 글)", color: "#f47230", points: h.slice(1).map((d) => [d.step, d.val]) },
     ];
     const best = h.reduce((a, d, i) => (d.val < h[a].val ? i : a), 0);
     stage.innerHTML = `<div id="g" class="chart"></div><div class="sliders"><label>어디까지 공부했나 <input type="range" id="k" min="2" max="${h.length - 1}" value="3"> <b id="kv"></b></label></div>`;
@@ -235,7 +235,7 @@ CH[11] = [
       A.nextElementSibling.textContent = a + 1 + "번째";
       B.nextElementSibling.textContent = b + 1 + "번째";
       const arrow = (p, color) => `<line x2="${55 * Math.cos(p * STEP)}" y2="${-55 * Math.sin(p * STEP)}" stroke="${color}" stroke-width="5" stroke-linecap="round" opacity=".85"/>`;
-      $("#pic").innerHTML = `<svg viewBox="-70 -70 140 140" width="220" role="img" aria-label="자리만큼 돌아간 화살표 두 개"><circle r="55" fill="none" stroke="#c8c4be"/>${arrow(a, "#0075de")}${arrow(b, "#dd5b00")}</svg><div class="label"><b style="color:#0075de">● 안</b> &nbsp; <b style="color:#dd5b00">● 자</b></div>`;
+      $("#pic").innerHTML = `<svg viewBox="-70 -70 140 140" width="220" role="img" aria-label="자리만큼 돌아간 화살표 두 개"><circle r="55" fill="none" stroke="#c4c4c6"/>${arrow(a, "#3772cf")}${arrow(b, "#f47230")}</svg><div class="label"><b style="color:#3772cf">● 안</b> &nbsp; <b style="color:#f47230">● 자</b></div>`;
       say(`'안' 은 ${a + 1}번째, '자' 는 ${b + 1}번째 조각입니다. 뒤에 있을수록 화살표를 더 돌립니다.\n${Math.abs(b - a)}칸 떨어져 있어서 두 화살표가 ${Math.round((Math.abs(b - a) * STEP * 180) / Math.PI)}도 벌어졌습니다.`);
     };
     A.oninput = B.oninput = update;
